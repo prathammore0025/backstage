@@ -1,0 +1,37 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: frontend
+  annotations:
+    backstage.io/kubernetes-id: frontend
+    backstage.io/kubernetes-namespace: demo-app
+spec:
+  type: service
+  owner: guests
+  lifecycle: production
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backend
+  annotations:
+    backstage.io/kubernetes-id: backend
+    backstage.io/kubernetes-namespace: demo-app
+spec:
+  type: service
+  owner: guests
+  lifecycle: production
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: redis
+  annotations:
+    backstage.io/kubernetes-id: redis
+    backstage.io/kubernetes-namespace: demo-app
+spec:
+  type: service
+  owner: guests
+  lifecycle: production

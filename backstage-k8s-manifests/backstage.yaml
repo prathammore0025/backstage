@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backstage
+  namespace: backstage
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backstage
+
+  template:
+    metadata:
+      labels:
+        app: backstage
+
+    spec:
+      serviceAccountName: backstage
+
+      containers:
+      - name: backstage
+        image: backstage:latest
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 7007
+
+        env:
+        - name: NODE_ENV
+          value: production
+
+        - name: POSTGRES_HOST
+          value: postgres
+
+        - name: POSTGRES_PORT
+          value: "5432"
+
+        - name: POSTGRES_USER
+          value: backstage
+
+        - name: POSTGRES_PASSWORD
+          value: backstage123
+
+        - name: POSTGRES_DB
+          value: backstage
+
+        - name: KUBERNETES_SERVICE_HOST
+          value: kubernetes.default.svc
+
+        - name: KUBERNETES_SERVICE_PORT
+          value: "443"
+
+        volumeMounts:
+        - name: backstage-app-config
+          mountPath: /app/app-config.yaml
+          subPath: app-config.yaml
+        - name: backstage-app-config
+          mountPath: /app/app-config.production.yaml
+          subPath: app-config.production.yaml
+        - name: backstage-app-config
+          mountPath: /app/catalog-info.yaml
+          subPath: catalog-info.yaml
+
+      volumes:
+      - name: backstage-app-config
+        configMap:
+          name: backstage-app-config
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backstage
+  namespace: backstage
+
+spec:
+  type: NodePort
+
+  selector:
+    app: backstage
+
+  ports:
+  - port: 7007
+    targetPort: 7007
+    nodePort: 30070

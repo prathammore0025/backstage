@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: demo-app
+  description: Demo application deployed in the local k3s cluster
+  annotations:
+    backstage.io/kubernetes-id: demo-app
+    backstage.io/kubernetes-namespace: demo-app
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: demo-platform
